@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nam Phú Quốc</title>
+    <script type="module" crossorigin src="./assets/ghep-C8gpRaxl.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DmlFiW7d.js">
+    <link rel="stylesheet" crossorigin href="./assets/ghep-bWe0-wK4.css">
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="map" aria-label="Bản đồ 3D ghép nhiều khu"></canvas>
+      <div id="labels"></div>
+    </div>
+    <!-- Điều hướng: desktop = bảng trái (đầu + danh sách khu); điện thoại = thẻ tên ở trên + băng khu vuốt ngang ở đáy (ghep.css) -->
+    <nav class="nav" id="nav" aria-label="Chọn khu">
+      <header class="nav-head card">
+        <div class="nav-name">
+          <h1 id="map-name">…</h1>
+          <p id="where">Đang mở bản đồ…</p>
+        </div>
+        <button type="button" class="ico" id="nav-toggle" aria-expanded="true" aria-controls="nav-body" title="Thu gọn danh sách khu">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12l5-5 5 5" /></svg>
+        </button>
+      </header>
+      <div class="nav-body card" id="nav-body">
+        <ul class="zones" id="zones"></ul>
+        <details class="tiles" id="tiles-box" hidden>
+          <summary id="tiles-sum">Khu nối</summary>
+          <ul id="tiles"></ul>
+        </details>
+      </div>
+    </nav>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <div class="tools" role="group" aria-label="Điều khiển bản đồ">
+      <div class="stack card">
+        <button type="button" class="ico" id="zoom-in" title="Phóng to (+)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg></button>
+        <button type="button" class="ico" id="zoom-out" title="Thu nhỏ (−)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg></button>
+      </div>
+      <div class="stack card">
+        <button type="button" class="ico" id="turn-l" title="Xoay trái 90° (L)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4M4 3.5v3h3" /></svg></button>
+        <button type="button" class="ico" id="north-btn" title="Mũi tên đỏ chỉ hướng bắc — bấm để về góc ban đầu (N)"><svg viewBox="0 0 20 20" aria-hidden="true" id="north"><path class="fill n" d="M10 2.5l3.2 7.5H6.8z" /><path class="fill s" d="M10 17.5L6.8 10h6.4z" /></svg></button>
+        <button type="button" class="ico" id="turn-r" title="Xoay phải 90° (R)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.7-4M16 3.5v3h-3" /></svg></button>
+      </div>
+      <div class="stack card">
+        <button type="button" class="ico" id="play" title="Trình chiếu: bay từ biển vào (P)"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="fill play" d="M6.5 4l9.5 6-9.5 6z" /></svg></button>
+      </div>
+      <div class="stack card">
+        <button type="button" class="ico" id="home" title="Toàn cảnh (0)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4" /></svg></button>
+      </div>
+    </div>
+    <!-- Trình chiếu: đường bay từ biển vào (`?bay=1`, src/render/phoi-canh.ts) — nút ▶ mở, thanh dưới dừng / tiếp / thoát -->
+    <div class="chieu-bar" id="chieu-bar" hidden>
+      <button type="button" class="ico" id="chieu-pause" title="Dừng / tiếp (phím cách)"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="fill" id="chieu-ico" d="M6 4h3v12H6zM11 4h3v12h-3z" /></svg></button>
+      <span id="chieu-text">Trình chiếu</span>
+      <button type="button" id="chieu-exit" title="Thoát trình chiếu (Esc)">Thoát</button>
+    </div>
+    <div class="mini card" id="mini-box"><canvas id="mini" aria-label="Bản đồ nhỏ: chạm để tới chỗ đó"></canvas></div>
+    <p class="hud-line" id="hud" hidden></p>
+    <footer class="attr" id="attr"></footer>
+    <!-- màn tải trước (src/web/tai-truoc.ts): chỉ mở ở bản công khai hoặc ?taitruoc=1 -->
+    <div class="man-tai" id="man-tai" role="progressbar" aria-label="Đang chuẩn bị bản đồ" aria-valuemin="0" aria-valuemax="100">
+      <div class="man-hop">
+        <p class="man-ten" id="man-ten"></p>
+        <div class="man-ray"><div id="man-thanh"></div></div>
+        <p class="man-dong"><span id="man-chu">Đang mở…</span><b id="man-so">0%</b></p>
+        <button type="button" id="man-lai" hidden>Tải lại</button>
+      </div>
+    </div>
+  </body>
+</html>

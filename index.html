@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sunset Town, Phú Quốc</title>
+    <!-- mốc đo «HTML»: chạy lúc HTML đang parse, trước CSS/JS (src/web/timings.ts đọc lại) -->
+    <script>performance.mark('vm:html')</script>
+    <script type="module" crossorigin src="./assets/main-D4msSvdk.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DmlFiW7d.js">
+    <link rel="modulepreload" crossorigin href="./assets/schema-DIrBrO8-.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-4HFLW8kg.css">
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="map" aria-label="Bản đồ 3D Sunset Town"></canvas>
+      <img id="poster" alt="" hidden decoding="async" fetchpriority="high" />
+      <div id="labels" aria-hidden="true"></div>
+    </div>
+    <header class="card title">
+      <h1 id="venue-name">…</h1>
+      <p class="sub" id="sub">Lát cắt <b>dữ liệu</b>: mọi điểm là feature GeoJSON có toạ độ thật — <span id="claim">…</span></p>
+    </header>
+    <aside class="card panel" id="panel">
+      <label class="row chi-noi-bo">Xem ngày <input type="date" id="as-of" /></label>
+      <label class="row chi-noi-bo">Theme <select id="theme"></select></label>
+      <div class="row">Thời điểm <span class="seg" id="time" role="group" aria-label="Thời điểm trong ngày"></span></div>
+      <div id="info" class="info" hidden></div>
+      <div id="route" class="route" hidden></div>
+      <div id="edit" class="edit" hidden></div>
+      <p class="hint" id="hint">Chạm một điểm để xem dữ liệu. Kéo: di chuyển · cuộn/chụm: thu phóng · hai ngón: xoay.</p>
+      <details class="hud" id="hud"><summary id="hud-sum">Mốc tải</summary><ol id="hud-list"></ol></details>
+    </aside>
+    <footer class="attr" id="attr"></footer>
+    <!-- màn tải trước (src/web/tai-truoc.ts): chỉ mở ở bản công khai hoặc ?taitruoc=1 -->
+    <div class="man-tai" id="man-tai" role="progressbar" aria-label="Đang chuẩn bị bản đồ" aria-valuemin="0" aria-valuemax="100">
+      <div class="man-hop">
+        <p class="man-ten" id="man-ten"></p>
+        <div class="man-ray"><div id="man-thanh"></div></div>
+        <p class="man-dong"><span id="man-chu">Đang mở…</span><b id="man-so">0%</b></p>
+        <button type="button" id="man-lai" hidden>Tải lại</button>
+      </div>
+    </div>
+  </body>
+</html>
